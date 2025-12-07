@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style_03.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+            <table class="tb-names">
+            
+            </table>
+            <button id="btn">Random</button>
+    </div>
+
+    <div class="box-name">
+        
+    </div>
+</body>
+<script>
+    $(document).ready(function(){
+
+        const names = [
+            "កន វ៉ាន់លីហ្សា","ខុំ រ៉ាយុទ្ធ","ខឹម ច័ន្ទសកដា","គង់ ឈន់ហេង","គង់ ស្រីរដ្ឋ",
+            "គួយ សំណាង","ឃុន ប្រុសដា","ចេន ចរណៃ","ឆន ចន្ធី","ឆុំ​ នាង",
+            "ឆែម សីណាម","ជា ច័ន្ទនីសា","ជី រតនៈសម្បត្តិ","ជីវ ស៊ីភីញ","ឈាង ម៉េងនាង",
+            "ឈាង ស៊ូឈីវ","ឈួន បូរីនេត្រា","ឆឹង អមរា","ញ៉ គឹមហ៊ុយ","ញ៉ែម ចន្ទថា",
+            "ញេង សុធារ៉ា","ដែត សុគន្ធបូរ៉ានិច","ណាន សក្កដា","តាម ស៊ីណា","តេង ស្រីពៅ",
+            "ទឹង ស្រីវួច","ទេព សាមម៉ាឌី","នួន សិរីបុត្រ","ប៉យ ការកេត","ប៉ាន់ រស្មី",
+            "ផាត ថាលី","ផៃ ស៊ីថា","ពេញ វិជ្ជុតា","ម៉េង ហង","មាន បុប្ផា",
+            "មាស លីហ៊ួ","មុត រចនា","យន ចាន់ណា","យន់ ប៊ុនហេង","យ៉ុង សុភក្ត្រា",
+            "យី ខ័លឺ","រស់ សុវណ្ណា","រ៉ុម មិនា","រិន រាសី","សំ សេងហាក់",
+            "អ៊ុន សុជាតា"
+        ];
+
+        set_name();
+
+        function set_name(){
+            let rows = "";
+            let i = 0;
+            names.forEach(function(n){
+                i++;
+                rows += "<tr>"+
+                            "<td>"+ i +"</td>"+
+                            "<td>" + n + "</td>"+
+                        "</tr>";
+            });
+
+            $(".tb-names").append(rows);
+        }
+
+        function randomName() {
+            return names[Math.floor(Math.random() * names.length)];
+        }
+        
+        $('#btn').click(function(){
+
+        if(names.length === 0){
+            alert("All people have been grouped!");
+            return;
+        }
+
+        let groupSize = 5; // number of people per table
+        let group = [];
+
+        // pick random people
+        for(let i = 0; i < groupSize && names.length > 0; i++){
+            let index = Math.floor(Math.random() * names.length);
+            group.push(names[index]);
+            names.splice(index, 1); // remove from array to avoid duplicates
+        }
+
+        // create new table
+        let html = `
+            <table class="group-table">
+                <tr><th>#</th><th>Name</th></tr>
+        `;
+
+        group.forEach(function(person, i){
+            html += `
+                <tr>
+                    <td style='padding: 10px' >${i + 1}</td>
+                    <td style='padding: 10px'>${person}</td>
+                </tr>
+            `;
+        });
+
+        html += `</table>`;
+
+        $(".box-name").append(html);
+    });
+    });
+</script>
+</html>

@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&display=swap');
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} */
+
+::-webkit-scrollbar{
+    display: none;
+}
+.container{
+    /* margin: 100px 50px; */
+    margin: 20px;
+    width: 15%;
+    height: 300px;
+    overflow: scroll;
+    border:2px solid black;
+    position: relative;
+}
+
+#btn{
+    width: 100%;
+    padding: 8px 0;
+    background-color: red;
+    border: none;
+    position: sticky;
+    font-size: 20px;
+    color: white;
+    bottom: 0;
+    left: 0;
+}
+
+#btn:hover{
+    background-color: rgb(239, 61, 61);
+}
+
+.tb-names{
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+.tb-names > tr > td{
+    padding: 8px;
+    border: 1px solid black;
+    text-align: center;
+    font-family: "Battambang", system-ui;
+    font-size: 20px;
+}
+
+tr:nth-child(odd){
+    background-color: #9e9d9d;
+}
+
+.box-name{
+    position: relative;
+    border: 2px solid black;
+    width: 70%;
+    top: -325px;
+    left: 20%;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 50px;
+    gap: 20px;
+}
+
+.box-name table{
+    border-collapse: collapse;
+    border: 1px solid black;
+    width: 280px;
+}
+
+.box-name table tr td{
+    border: 1px solid black;
+    text-align: center;
+    font-family: "Battambang", system-ui;
+    font-size: 20px;
+    font-size: 15px;
+}
+
